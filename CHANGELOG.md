@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0
+
+- Presets `fade` (opacity only, decelerate), `turn-in` (layer swings in by `angle` about the mark centre) and micro `turn-by` (turns on by `angle`, so a mark with that rotational symmetry ends on its still). `MotionBeat.angle`, default 120 deg.
+- Intro recipe `light-then-turn`: base layers fade on the base token (200 ms), parts turn in on the slow token (300 ms) from 120 ms, ends at 420 ms. Micro recipe `symmetry-turn`: parts turn 360/n deg in 300 ms. `RecipeContext.symmetry` sets n (default: number of parts).
+- Durations come from `@dloizides/design-tokens` DEFAULT_MOTION (`BASE_MS`, `SLOW_MS`). Reduced motion still unchanged: animation off, final still shown.
+
 ## 0.7.0
 
 - Runtime `mountWordmark(host, runtime, { color, fontPx, still })` paints a wordmark host and returns a cleanup; `wordmarkMarkup(runtime, still)` gives the wordmark with or without its reveal style; `MARK_STYLE` sizes the brand mark to its host. No brand data: the caller passes colour and size.

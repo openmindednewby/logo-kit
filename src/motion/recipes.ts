@@ -1,5 +1,5 @@
 import type { MotionBeat } from '../core/types';
-import { EASE, EASE_IN_FIRST, INTRO_CAP_MS, MARK_TARGET } from './defaults';
+import { BASE_MS, EASE, EASE_IN_FIRST, INTRO_CAP_MS, MARK_TARGET, SLOW_MS } from './defaults';
 import { IntroRecipe } from './IntroRecipe';
 import { MicroRecipe } from './MicroRecipe';
 import { MotionPreset } from './MotionPreset';
@@ -13,6 +13,7 @@ export interface MotionRoles {
 export interface RecipeContext {
   roles: MotionRoles;
   size: number;
+  symmetry?: number;
 }
 
 const REFERENCE_SIZE = 64;
@@ -22,6 +23,10 @@ type Recipe = (ctx: RecipeContext, k: number) => MotionBeat[];
 
 const fit = (beat: MotionBeat): MotionBeat => fitBeat(beat, beat.layers?.length ?? 1, INTRO_CAP_MS);
 const all = (ctx: RecipeContext): string[] => [...ctx.roles.base, ...ctx.roles.parts];
+const FULL_TURN = 360;
+const TURN_DELAY_MS = 120;
+const symmetryAngle = (ctx: RecipeContext): number => FULL_TURN / Math.max(1, ctx.symmetry ?? ctx.roles.parts.length);
+const turnBy = (ctx: RecipeContext): MotionBeat => ({ preset: MotionPreset.TurnBy, layers: ctx.roles.parts, durationMs: SLOW_MS, angle: symmetryAngle(ctx), easing: EASE });
 
 const INTROS: Readonly<Record<string, Recipe>> = {
   [IntroRecipe.RimThenInk]: (ctx, k) => [
@@ -58,6 +63,10 @@ const INTROS: Readonly<Record<string, Recipe>> = {
     { preset: MotionPreset.MorphFromCircle, layers: ctx.roles.parts, durationMs: 700, delayMs: 240, stops: [0, 40, 100], fadeIn: ctx.roles.parts, easing: EASE_IN_FIRST, settleEasing: SETTLE_EASE },
     { preset: MotionPreset.Pulse, layers: [MARK_TARGET], durationMs: 260, delayMs: 920, scale: 1.04, easing: SETTLE_EASE },
   ],
+  [IntroRecipe.LightThenTurn]: (ctx) => [
+    { preset: MotionPreset.Fade, layers: ctx.roles.base, durationMs: BASE_MS, easing: EASE_IN_FIRST },
+    { preset: MotionPreset.TurnIn, layers: ctx.roles.parts, durationMs: SLOW_MS, delayMs: TURN_DELAY_MS, angle: symmetryAngle(ctx), easing: EASE },
+  ],
 };
 
 const spread = (ctx: RecipeContext, k: number): MotionBeat => ({ preset: MotionPreset.Spread, layers: ctx.roles.parts, durationMs: 300, distance: 1.6 * k, easing: EASE });
@@ -68,6 +77,7 @@ const MICROS: Readonly<Record<string, Recipe>> = {
   [MicroRecipe.Breath]: () => [{ preset: MotionPreset.Pulse, layers: [MARK_TARGET], durationMs: 300, scale: 1.04, easing: EASE }],
   [MicroRecipe.RimGlint]: (ctx, k) => [glint(ctx, k)],
   [MicroRecipe.PartAndGlint]: (ctx, k) => [spread(ctx, k), glint(ctx, k)],
+  [MicroRecipe.SymmetryTurn]: (ctx) => [turnBy(ctx)],
 };
 
 const run = (table: Readonly<Record<string, Recipe>>, name: string, ctx: RecipeContext): MotionBeat[] | null => {

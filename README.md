@@ -9,7 +9,7 @@ One `brand.json`, every logo asset. No network and no LLM calls.
 
 Checks: 16/32 px legibility, one colour, reversed, contrast >= 3:1 on light and dark, colour-blind (protan, deutan, tritan) and a sensitive-symbol lookalike check over 13 symbols.
 
-Motion presets: draw, flood, stagger-rise, scale-pop, orbit, wipe, morph-from-circle, sweep, pulse (intro) and spread, pulse (micro). Intro <= 1200 ms and micro <= 300 ms unless `motion.allowLongIntro` names a reason. Reduced motion shows the final still.
+Motion presets: draw, flood, stagger-rise, scale-pop, orbit, wipe, morph-from-circle, sweep, pulse, fade, turn-in (intro) and spread, pulse, sweep, turn-by (micro). Recipes `light-then-turn` (intro: base fades, parts turn in 360/n deg) and `symmetry-turn` (micro: parts turn 360/n deg and land on the still; set `symmetry` to the mark's rotational order). Intro <= 1200 ms and micro <= 300 ms unless `motion.allowLongIntro` names a reason. Reduced motion shows the final still.
 
 Examples (made-up brands): `examples/quillo/brand.json`, `examples/tarn/brand.json`.
 

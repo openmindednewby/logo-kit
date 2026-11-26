@@ -11,10 +11,10 @@ const LAYERS = ['disc', 'p1', 'p2', 'p3'];
 const ctx = { roles: { base: ['disc'], parts: ['p1', 'p2', 'p3'] }, size: 64 };
 
 describe('INTRO_RECIPES', () => {
-  it('with the recipe list, names the 5 pick-page intros, 5 bold intros and grow-settle', () => {
+  it('with the recipe list, names the 5 pick-page intros, 5 bold intros, grow-settle and light-then-turn', () => {
     const names = [...INTRO_RECIPES];
 
-    expect(names).toEqual(['rim-then-ink', 'phase-wipe', 'faces-settle', 'turn-into-place', 'grow-from-circles', 'fly-in', 'spin-assemble', 'drop-bounce', 'flip-faces', 'slam-shake', 'grow-settle']);
+    expect(names).toEqual(['rim-then-ink', 'phase-wipe', 'faces-settle', 'turn-into-place', 'grow-from-circles', 'fly-in', 'spin-assemble', 'drop-bounce', 'flip-faces', 'slam-shake', 'grow-settle', 'light-then-turn']);
   });
 });
 
@@ -73,10 +73,10 @@ describe('introRecipe', () => {
 });
 
 describe('microRecipe', () => {
-  it('with the recipe list, names faces-part, breath, rim-glint and part-and-glint', () => {
+  it('with the recipe list, names faces-part, breath, rim-glint, part-and-glint and symmetry-turn', () => {
     const names = [...MICRO_RECIPES];
 
-    expect(names).toEqual(['faces-part', 'breath', 'rim-glint', 'part-and-glint']);
+    expect(names).toEqual(['faces-part', 'breath', 'rim-glint', 'part-and-glint', 'symmetry-turn']);
   });
 
   it('with every micro recipe, passes validateMotion inside 300 ms', () => {

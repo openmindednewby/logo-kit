@@ -3,6 +3,7 @@ import { centroid } from '../core/polygon';
 import type { MarkLayer, MotionBeat } from '../core/types';
 import { EASE, EASE_IN_FIRST } from './defaults';
 import { BOLD_PRESET_FRAMES } from './boldPresets';
+import { TURN_PRESET_FRAMES } from './turnPresets';
 import { morphPair } from './morph';
 import { MotionPreset } from './MotionPreset';
 
@@ -70,6 +71,7 @@ const PRESETS: Readonly<Record<string, PresetFn>> = {
   [MotionPreset.Pulse]: (b) => ({ keyframes: `0%{transform:scale(1)}50%{transform:scale(${b.scale ?? 1.07})}100%{transform:scale(1)}`, timing: b.easing ?? 'ease-in-out', extra: fillBox }),
   [MotionPreset.Spread]: (b, ctx) => ({ keyframes: spreadFrames(b, ctx), timing: 'linear' }),
   ...BOLD_PRESET_FRAMES,
+  ...TURN_PRESET_FRAMES,
 };
 
 /** Returns the keyframes and timing function of one preset for one target. */

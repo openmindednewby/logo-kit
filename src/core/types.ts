@@ -54,6 +54,7 @@ export interface MotionBeat {
   share?: number;
   width?: number;
   colour?: string;
+  angle?: number;
 }
 
 export interface WordmarkMotionConfig {

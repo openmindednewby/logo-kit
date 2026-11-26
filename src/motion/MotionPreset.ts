@@ -14,6 +14,9 @@ export const enum MotionPreset {
   DropBounce = 'drop-bounce',
   Flip = 'flip',
   SlamShake = 'slam-shake',
+  Fade = 'fade',
+  TurnIn = 'turn-in',
+  TurnBy = 'turn-by',
 }
 
 export const BOLD_PRESETS: readonly MotionPreset[] = [
@@ -34,7 +37,9 @@ export const INTRO_PRESETS: readonly MotionPreset[] = [
   MotionPreset.MorphFromCircle,
   MotionPreset.Sweep,
   MotionPreset.Pulse,
+  MotionPreset.Fade,
+  MotionPreset.TurnIn,
   ...BOLD_PRESETS,
 ];
 
-export const MICRO_PRESETS: readonly MotionPreset[] = [MotionPreset.Spread, MotionPreset.Pulse, MotionPreset.Sweep];
+export const MICRO_PRESETS: readonly MotionPreset[] = [MotionPreset.Spread, MotionPreset.Pulse, MotionPreset.Sweep, MotionPreset.TurnBy];

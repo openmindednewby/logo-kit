@@ -10,6 +10,7 @@ export const enum IntroRecipe {
   FlipFaces = 'flip-faces',
   SlamShake = 'slam-shake',
   GrowSettle = 'grow-settle',
+  LightThenTurn = 'light-then-turn',
 }
 
 export const INTRO_RECIPES: readonly IntroRecipe[] = [
@@ -24,4 +25,5 @@ export const INTRO_RECIPES: readonly IntroRecipe[] = [
   IntroRecipe.FlipFaces,
   IntroRecipe.SlamShake,
   IntroRecipe.GrowSettle,
+  IntroRecipe.LightThenTurn,
 ];
