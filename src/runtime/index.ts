@@ -11,3 +11,4 @@ export { rasterMotion } from '../motion/raster/rasterPresets';
 export type { RasterMotion, RasterSelection } from '../motion/raster/rasterPresets';
 export { rasterMarkup } from '../motion/raster/rasterMarkup';
 export type { RasterOptions } from '../motion/raster/rasterBaseCss';
+export { wordmarkText } from './wordmarkText';
