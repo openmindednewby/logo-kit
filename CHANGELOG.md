@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0
+
+- React `BrandLockup` (`@dloizides/logo-kit/react`): the brand mark with its intro and idle beside the letter-revealed wordmark, revealed after `revealDelayMs`; still mark and wordmark at once under reduced motion; plain text on native. Caller passes colour, size, font, weight and line height (no brand data); `text` swaps the wordmark letters and keeps the brand reveal.
+- `lockupWordmarkHtml(runtime, style, options)` and runtime `wordmarkText(html, text)`.
+
 ## 0.8.0
 
 - Presets `fade` (opacity only, decelerate), `turn-in` (layer swings in by `angle` about the mark centre) and micro `turn-by` (turns on by `angle`, so a mark with that rotational symmetry ends on its still). `MotionBeat.angle`, default 120 deg.

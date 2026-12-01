@@ -15,6 +15,11 @@ declare module 'react-native' {
   export interface ViewProps extends BaseProps {
     ref?: Ref<unknown>;
     children?: unknown;
+    'aria-hidden'?: boolean;
+  }
+
+  export interface TextProps extends BaseProps {
+    children?: unknown;
   }
 
   export interface ImageProps extends BaseProps {
@@ -27,4 +32,5 @@ declare module 'react-native' {
   export const StyleSheet: { create<T extends Record<string, object>>(styles: T): T };
   export const View: ComponentType<ViewProps>;
   export const Image: ComponentType<ImageProps>;
+  export const Text: ComponentType<TextProps>;
 }
